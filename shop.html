@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop Phone Cases &amp; Screen Guards — OVÉN</title>
+  <meta name="description" content="Shop leather, suede, linen, tweed, tortoiseshell and clear cases for iPhone, Samsung Galaxy, OnePlus and Google Pixel. Tempered glass screen guards from ₹499.">
+  <meta name="theme-color" content="#1e3a2c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath d='M32 3 L58 11 V34 C58 51 46 63 32 69 C18 63 6 51 6 34 V11 Z' fill='%231e3a2c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='serif' font-size='22' font-style='italic' fill='%23c9a96e'%3EOV%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body data-page="shop">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-head">
+      <div class="wrap shop-hero">
+        <div>
+          <nav class="crumbs"><a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span data-crumb-extra></span></nav>
+          <h1 data-shop-title style="font-size:clamp(2.6rem,5vw,4.4rem)">The Collection</h1>
+          <p class="muted" data-shop-sub style="max-width:36em;margin:0">Leather, folios, rugged armour, clear hybrids and glass — cut for iPhone, Galaxy, OnePlus and Pixel.</p>
+        </div>
+        <div class="viewer" data-shop-viewer title="Drag to turn" style="aspect-ratio:auto;background:none"></div>
+      </div>
+    </section>
+
+    <div class="wrap shop-layout">
+      <aside class="filters" data-filters aria-label="Filters">
+        <div style="display:flex;justify-content:space-between;align-items:center" class="filter-head">
+          <h4 style="margin:0">Device</h4>
+          <button class="icon-btn filter-toggle" data-filters-close aria-label="Close filters"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+        </div>
+        <div data-f-brand style="margin-top:12px"></div>
+        <h4>Model</h4>
+        <select class="select select-full" data-f-model><option value="">All models</option></select>
+        <h4>Category</h4>
+        <div data-f-type></div>
+        <h4>Case type</h4>
+        <div data-f-kind></div>
+        <h4>Material</h4>
+        <div data-f-material></div>
+        <h4>Price</h4>
+        <div class="price-range"><input type="range" step="100" data-f-price aria-label="Maximum price"><div><span data-price-min></span><span data-price-out></span></div></div>
+        <button class="link-btn" style="margin-top:22px" data-f-reset>Clear all filters</button>
+      </aside>
+
+      <section>
+        <div class="toolbar">
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm filter-toggle" data-filters-open>Filters</button>
+            <span data-count class="muted"></span>
+            <div class="chips" data-active-chips></div>
+          </div>
+          <label style="display:flex;gap:10px;align-items:center">Sort
+            <select class="select" data-sort>
+              <option value="featured">Featured</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="discount">Biggest Savings</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-3" data-grid></div>
+        <div class="no-results" data-empty hidden>
+          <p class="serif-lg">Nothing quite matches.</p>
+          <p class="muted">Try removing a filter or searching for a colour.</p>
+          <button class="btn btn-dark" data-f-reset>Clear filters</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="js/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — OVÉN</title>
+  <meta name="theme-color" content="#1e3a2c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath d='M32 3 L58 11 V34 C58 51 46 63 32 69 C18 63 6 51 6 34 V11 Z' fill='%231e3a2c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='serif' font-size='22' font-style='italic' fill='%23c9a96e'%3EOV%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body data-page="checkout">
+  <header class="checkout-header"><div class="wrap">
+    <a href="index.html" class="logo" data-crest aria-label="OVÉN home"></a>
+    <div class="co-steps"><a href="cart.html">Bag</a><span>›</span><b>Details &amp; payment</b><span>›</span><span>Confirmation</span></div>
+  </div></header>
+  <div class="wrap"><div class="co-layout">
+    <main class="co-main">
+      <p class="demo-note" data-demo-note hidden><b>College project demo.</b> No payment is taken and nothing will be delivered. Please use made-up details; they stay in this browser.</p>
+      <form data-checkout novalidate>
+        <section class="co-block">
+          <h2><span class="n">i.</span>Delivery details</h2>
+          <div class="form-grid">
+            <label class="field full"><span>Full name</span><input name="name" autocomplete="name" required><small class="err-msg">Please enter your name.</small></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required><small class="err-msg">Please enter a valid email.</small></label>
+            <label class="field has-prefix"><span>Mobile</span><i class="prefix">+91</i><input name="phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" required pattern="[6-9]\d{9}"><small class="err-msg">Enter a 10-digit mobile number.</small></label>
+            <label class="field full"><span>Address</span><input name="address" autocomplete="street-address" required><small class="err-msg">Please enter your address.</small></label>
+            <label class="field"><span>City</span><input name="city" autocomplete="address-level2" required><small class="err-msg">Please enter your city.</small></label>
+            <label class="field"><span>State</span><input name="state" autocomplete="address-level1" required><small class="err-msg">Please enter your state.</small></label>
+            <label class="field"><span>PIN code</span><input name="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" required pattern="\d{6}"><small class="err-msg">Enter a 6-digit PIN code.</small></label>
+          </div>
+        </section>
+        <section class="co-block">
+          <h2><span class="n">ii.</span>Delivery</h2>
+          <div class="radio-cards" data-ship></div>
+        </section>
+        <section class="co-block">
+          <h2><span class="n">iii.</span>Payment</h2>
+          <div class="radio-cards">
+            <label class="rc on"><input type="radio" name="payment" value="online" checked><span><b>Pay online</b><small data-online-note>UPI · Cards · Net Banking · Wallets — secured by Razorpay</small></span><span class="rc-price"></span></label>
+            <label class="rc"><input type="radio" name="payment" value="cod"><span><b>Cash on delivery</b><small>Pay when your order arrives</small></span><span class="rc-price">+₹49</span></label>
+          </div>
+          <p class="coupon-msg err" data-error role="alert" style="margin-top:18px"></p>
+          <button class="btn btn-dark btn-block place-btn" data-place>Pay</button>
+          <p class="secure-note" style="margin-top:14px" data-secure></p>
+        </section>
+      </form>
+    </main>
+    <aside class="co-side"><div class="co-side-inner" data-summary></div></aside>
+  </div></div>
+  <div class="processing" data-processing><div><div data-crest></div><p>Confirming your payment…</p><small>Please don't close this window.</small></div></div>
+  <script type="module" src="js/checkout.js"></script>
+</body>
+</html>
