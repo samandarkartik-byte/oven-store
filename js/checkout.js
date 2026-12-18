@@ -14,6 +14,11 @@ if (DEMO) {
   qs('[data-online-note]').textContent = 'Simulated on this demo — no payment is taken';
   qs('[data-secure]').innerHTML = `${ICONS.lock} Demo checkout — no payment details are asked for`;
 } else {
+  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    const n = qs('[data-demo-note]');
+    n.innerHTML = '<b>College project in Razorpay Test Mode.</b> No real money is charged and nothing will be delivered. Please use made-up details.';
+    n.hidden = false;
+  }
   const s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js'; document.head.append(s);
 }
 
@@ -131,7 +136,7 @@ form.addEventListener('submit', async (e) => {
           done(order.order_id);
         } catch (err) {
           busy(false);
-          errBox.textContent = `${err.message} If money was deducted, it will be refunded automatically — write to care@ovenatelier.in quoting payment ${resp.razorpay_payment_id}.`;
+          errBox.textContent = `${err.message} Payment reference: ${resp.razorpay_payment_id}.`;
         }
       },
       modal: { ondismiss: () => { busy(false); errBox.textContent = 'Payment was cancelled. Your bag is still here.'; } },

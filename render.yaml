@@ -1,0 +1,13 @@
+# Render Blueprint: Render reads this file and asks for the two Razorpay TEST keys in its dashboard.
+services:
+  - type: web
+    name: oven-store
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /index.html
+    envVars:
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false

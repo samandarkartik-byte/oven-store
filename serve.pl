@@ -25,7 +25,10 @@ unless (($ENV{OBJC_DISABLE_INITIALIZE_FORK_SAFETY} // q()) eq q(YES)) {
 }
 # A browser that cancels a request mid-response must not kill the server (SIGPIPE, exit 141).
 $SIG{PIPE} = "IGNORE";
-my $port = shift || 8080;
+# Hosting services such as Render choose the port with PORT. The Dockerfile sets OVEN_PUBLIC so the
+# server is reachable from outside; on your own computer it stays private to this machine.
+my $port = shift || $ENV{PORT} || 8080;
+my $bind = $ENV{OVEN_PUBLIC} ? "0.0.0.0" : "127.0.0.1";
 my $root = dirname(abs_path($0));
 my $orders_dir = "$root/orders";
 my %types = (html => 'text/html; charset=utf-8', css => 'text/css', js => 'text/javascript',
@@ -40,6 +43,9 @@ if (open(my $fh, '<', "$root/.env")) {
 }
 my $KEY_ID = $ENV{RAZORPAY_KEY_ID} // $env{RAZORPAY_KEY_ID} // '';
 my $KEY_SECRET = $ENV{RAZORPAY_KEY_SECRET} // $env{RAZORPAY_KEY_SECRET} // '';
+if ($ENV{OVEN_PUBLIC} && $KEY_ID !~ /^rzp_test_/) { # a college project must never take real money
+  warn "Only Razorpay TEST keys (rzp_test_...) are accepted online.\n" if $KEY_ID; $KEY_ID = $KEY_SECRET = "";
+}
 warn "WARNING: Razorpay keys missing from .env — online payment will fail.\n" unless $KEY_ID && $KEY_SECRET;
 mkdir $orders_dir unless -d $orders_dir;
 
@@ -184,7 +190,7 @@ sub api_get_order {
 }
 
 # ---------- server loop ----------
-my $d = HTTP::Daemon->new(LocalAddr => '127.0.0.1', LocalPort => $port, ReuseAddr => 1, Listen => 128) or die "Cannot listen on $port: $!";
+my $d = HTTP::Daemon->new(LocalAddr => $bind, LocalPort => $port, ReuseAddr => 1, Listen => 128) or die "Cannot listen on $port: $!";
 binmode(STDOUT, ":encoding(UTF-8)"); binmode(STDERR, ":encoding(UTF-8)");
 print "OVÉN running at http://localhost:$port\n";
 $| = 1;
@@ -194,6 +200,7 @@ sub send_json { my ($c, $code, $data) = @_; my $r = HTTP::Response->new($code);
 # Each connection gets its own process: browsers open speculative "preconnect" sockets that may
 # never send a request, and in a single-threaded loop one of those froze the whole site.
 $SIG{CHLD} = "IGNORE"; # auto-reap children
+$SIG{TERM} = sub { exit 0 }; # stop promptly when the host shuts the server down
 while (1) {
   my $c = $d->accept or next; # accept can be interrupted by a child exiting
   my $pid = fork;
@@ -217,8 +224,8 @@ while (1) {
       send_json($c, $code, $data);
     } else {
       $path = '/index.html' if $path eq '/';
-      # never serve secrets, server code or order records
-      if ($path =~ /\.\./ || $path =~ m{(^|/)\.} || $path =~ m{^/orders/} || $path =~ /\.(pl|env)$/i) { $c->send_error(RC_FORBIDDEN); }
+      # only the pages, js/ and css/ are public: never secrets, server code or order records
+      if ($path !~ m{^/(?:[\w-]+\.html|(?:js|css)/[\w-]+\.(?:js|css))\z}) { $c->send_error(RC_FORBIDDEN); }
       elsif (-f (my $file = "$root$path")) {
         my ($ext) = $file =~ /\.(\w+)$/;
         my $res = HTTP::Response->new(200);
