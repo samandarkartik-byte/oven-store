@@ -14,7 +14,7 @@
 #   GET  /api/orders/<id>      -> order summary for the confirmation page.
 use strict; use warnings; use utf8;
 use HTTP::Daemon; use HTTP::Status; use HTTP::Tiny; use JSON::PP;
-use Digest::SHA qw(hmac_sha256_hex); use MIME::Base64 qw(encode_base64);
+use Digest::SHA qw(hmac_sha256_hex sha256_hex); use MIME::Base64 qw(encode_base64);
 use File::Basename qw(dirname); use Cwd qw(abs_path); use File::Glob qw(bsd_glob);
 
 # macOS kills a forked child that first touches Objective-C system frameworks (the HTTPS call to
@@ -187,6 +187,12 @@ sub api_verify {
   return (200, { ok => JSON::PP::true, order_id => $order->{id} });
 }
 
+# Setup check for hosting: shape and a short one-way fingerprint of each key, never the key itself.
+sub api_status {
+  my $shape = sub { my ($v) = @_; $v eq "" ? "missing" : length($v) . " characters, fingerprint " . substr(sha256_hex($v), 0, 6) };
+  return (200, { version => substr($ENV{RENDER_GIT_COMMIT} // "local", 0, 7), key_id => $shape->($KEY_ID), key_secret => $shape->($KEY_SECRET) });
+}
+
 sub api_get_order {
   my ($id) = @_;
   my $o = load_order($id) or return (404, { error => 'Order not found.' });
@@ -222,6 +228,7 @@ while (1) {
         die "bad body\n" unless ref $body eq 'HASH';
         if ($r->method eq 'POST' && $path eq '/api/checkout/order') { return api_order($body) }
         if ($r->method eq 'POST' && $path eq '/api/checkout/verify') { return api_verify($body) }
+        if ($r->method eq 'GET' && $path eq '/api/status') { return api_status() }
         if ($r->method eq 'GET' && $path =~ m{^/api/orders/(\w+)$}) { return api_get_order($1) }
         return (404, { error => 'Not found' });
       };
