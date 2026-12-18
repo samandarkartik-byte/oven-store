@@ -43,6 +43,12 @@ if (open(my $fh, '<', "$root/.env")) {
 }
 my $KEY_ID = $ENV{RAZORPAY_KEY_ID} // $env{RAZORPAY_KEY_ID} // '';
 my $KEY_SECRET = $ENV{RAZORPAY_KEY_SECRET} // $env{RAZORPAY_KEY_SECRET} // '';
+# Forgive stray spaces, line breaks or quotes picked up when the keys were pasted.
+s{^[\s"']+|[\s"']+$}{}g for $KEY_ID, $KEY_SECRET;
+# Describe the shape of the keys in the log (never the keys themselves) to make setup mistakes visible.
+warn sprintf("Razorpay key id: %s, %d characters (expected 23). Secret: %s, %d characters (expected 24).\n",
+  $KEY_ID =~ /^rzp_test_/ ? "test key" : $KEY_ID eq "" ? "MISSING" : "NOT a test key id", length $KEY_ID,
+  $KEY_SECRET eq "" ? "MISSING" : $KEY_SECRET =~ /^rzp_/ ? "looks like a key id, not a secret" : "present", length $KEY_SECRET);
 if ($ENV{OVEN_PUBLIC} && $KEY_ID !~ /^rzp_test_/) { # a college project must never take real money
   warn "Only Razorpay TEST keys (rzp_test_...) are accepted online.\n" if $KEY_ID; $KEY_ID = $KEY_SECRET = "";
 }
